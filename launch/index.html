@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solvata Beauty Club онлайн</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* VOICE: тёплое поздравление клиенту, спокойно и дорого, как сам салон.
+   IDEA: буклет салона Solvata, страница за страницей показывающий, что умеет новый сайт.
+   PICTURE: золотой лотос со светом в первом экране, ниже живые макеты частей сайта.
+   COLOUR and TYPE: чёрный #080808, золото #B89A6A, тёплый белый #F4F0EA; Cormorant Garamond + Jost, как на сайте.
+   LAYOUT: длинная лента, тёмные полосы бренда чередуются со светлыми, в каждой одна вещь сайта. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F4F0EA,#0E0D0B);
+  --bg-deep:light-dark(#EAE3D7,#15130F);
+  --card:light-dark(#FBF9F5,#1B1813);
+  --ink:light-dark(#1B1814,#F1EBE0);
+  --soft:light-dark(#62584A,#B9AE9C);
+  --gold:light-dark(#977A4C,#C9AC7A);
+  --gold-l:light-dark(#B89A6A,#D4B88A);
+  --line:light-dark(rgba(151,122,76,.22),rgba(212,184,138,.16));
+  --shadow:light-dark(0 22px 50px -28px rgba(40,30,15,.4),0 22px 50px -26px rgba(0,0,0,.8));
+  --wa:light-dark(#1F8A4C,#4CC27F);
+  --serif:'Cormorant Garamond','Cormorant',Georgia,serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  /* the brand bands stay black in both themes */
+  --k:#080808;--k2:#12100D;--kcard:#1A1712;--kink:#F4F0EA;--ksoft:rgba(244,240,234,.68);--kgold:#D4B88A;--kgold2:#B89A6A;--kline:rgba(212,184,138,.18);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{position:relative;padding-block:clamp(72px,10vw,124px);overflow:hidden}
+.deep{background:var(--bg-deep)}
+.dark{background:var(--k);color:var(--kink);--ink:var(--kink);--soft:var(--ksoft);--gold:var(--kgold);--gold-l:var(--kgold2);--line:var(--kline);--card:var(--kcard);--bg-deep:var(--k2);--shadow:0 26px 60px -30px rgba(0,0,0,.9)}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--gold);font-weight:500;margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);margin-bottom:18px}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+h3{font-size:25px;line-height:1.2}
+.lead{font-size:17px;color:var(--soft);max-width:610px;margin:0}
+.head{margin-bottom:clamp(34px,5vw,54px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,76px);align-items:center}
+.points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.points li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:15.5px;line-height:1.6}
+.points li::before{content:"";width:9px;height:9px;margin-top:.62em;transform:rotate(45deg);border:1px solid var(--gold)}
+.points b{font-weight:500}
+.note{font-size:13.5px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;border:0;cursor:pointer;font:500 14px var(--sans);letter-spacing:.04em;padding:13px 26px;border-radius:2px;background:var(--gold-l);color:#0B0A08;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.wait{opacity:0;transform:translateY(24px)}
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;z-index:20;pointer-events:none}
+.progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8C7048,#D4B88A)}
+
+/* HERO */
+.hero{padding-block:clamp(60px,9vw,110px);background:radial-gradient(ellipse at 75% 30%,#1D1810 0%,#080808 62%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;position:relative}
+.chip{display:inline-flex;gap:12px;align-items:center;font-size:13px;letter-spacing:.08em;color:var(--gold);font-weight:500;margin-bottom:22px}
+.chip::before{content:"";width:38px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(42px,5.8vw,76px);line-height:1;margin-bottom:26px;font-weight:400}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln>span{display:inline-block}
+.js .hero h1 .ln>span{animation:rise 1.2s cubic-bezier(.2,.75,.15,1) both;animation-delay:var(--d)}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.lotus{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1}
+.lotus .ring{position:absolute;inset:0;width:100%;height:100%}
+.lotus .ring circle{fill:none;stroke:#B89A6A;stroke-width:.5;opacity:.5}
+.js .lotus .ring circle{stroke-dasharray:1300;stroke-dashoffset:1300;animation:draw 3s cubic-bezier(.4,.1,.2,1) forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lotus .mark{position:absolute;left:12%;right:12%;top:50%;aspect-ratio:1421/892;transform:translateY(-56%)}
+.js .lotus .mark{animation:bloom 1.8s cubic-bezier(.2,.8,.2,1) .4s both}
+@keyframes bloom{from{opacity:0;transform:translateY(-46%) scale(.82);filter:blur(8px)}to{opacity:1;transform:translateY(-56%)}}
+.lotus .mark img{width:100%;height:100%}
+.shine{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(img/lotus.png) center/100% 100% no-repeat;mask:url(img/lotus.png) center/100% 100% no-repeat;mix-blend-mode:screen}
+.shine i{position:absolute;top:-20%;bottom:-20%;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,246,222,.95),transparent);animation:sweep 5.5s ease-in-out infinite 2s}
+@keyframes sweep{0%{left:-50%}55%,100%{left:120%}}
+.lotus .glow{position:absolute;left:20%;right:20%;top:56%;height:20%;background:radial-gradient(ellipse,rgba(212,184,138,.28),transparent 70%);filter:blur(8px)}
+.reflect{position:absolute;left:22%;right:22%;top:64%;height:1px;background:linear-gradient(90deg,transparent,#B89A6A,transparent);opacity:.6}
+.cue{display:flex;align-items:center;gap:12px;margin-top:46px;font-size:13px;letter-spacing:.08em;color:var(--soft)}
+.cue span{width:1px;height:40px;background:linear-gradient(#B89A6A,transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* NUMBERS */
+.nums-sec{padding:0;background:var(--k);border-top:1px solid var(--kline)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--kline)}
+.num{background:var(--k);padding:30px 16px 30px;text-align:center;color:var(--kink)}
+.num b{display:block;font:500 clamp(42px,5vw,62px)/1 var(--serif);color:var(--kgold);font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--ksoft)}
+
+/* LANGUAGES */
+.stage{background:var(--card);border-radius:4px;padding:clamp(26px,4vw,44px);box-shadow:var(--shadow);border:1px solid var(--line)}
+.lsw{display:inline-flex;gap:2px;font:500 13px var(--sans);letter-spacing:.1em}
+.lsw button{border:0;background:transparent;color:var(--soft);font:inherit;padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.lsw button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.lw{position:relative;min-height:2.3em;margin-top:20px;font:400 clamp(40px,5.4vw,62px)/1.05 var(--serif)}
+.lw p{margin:0;position:absolute;inset:0}
+.lw .ch{display:inline-block;transition:opacity .5s,transform .5s,filter .5s;transition-delay:calc(var(--i)*20ms)}
+.lw p[aria-hidden=true] .ch{opacity:0;transform:translateY(14px);filter:blur(4px)}
+.lw em{color:var(--gold)}
+.lsub{font-size:14.5px;color:var(--soft);min-height:4.8em;margin:8px 0 0}
+.lurl{margin-top:18px;font-size:13.5px;color:var(--soft);background:var(--bg-deep);padding:10px 14px;overflow-wrap:anywhere}
+.lurl b{color:var(--gold);font-weight:500}
+.pairs{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 12px;margin-top:22px;font-size:14px}
+.pairs span:nth-child(3n+2){color:var(--gold)}
+
+/* TREATMENTS */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);font:400 14px var(--sans);padding:10px 18px;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tabs button[aria-pressed=true]{background:var(--gold-l);border-color:transparent;color:#0B0A08}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tc{background:var(--card);border:1px solid var(--line);padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;animation:fadeup .6s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tc small{font-size:12.5px;color:var(--gold);letter-spacing:.04em}
+.tc h3{font-size:24px}
+.tc p{margin:0;font-size:14px;color:var(--soft);line-height:1.55}
+.tc .pr{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.tc .pr b{font-weight:500;color:var(--gold);white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cat{background:var(--k);padding:24px 20px}
+.cat small{font-size:12.5px;color:var(--gold);letter-spacing:.04em}
+.cat h3{font-size:26px;margin:4px 0 8px}
+.cat p{margin:0;font-size:14px;color:var(--soft);line-height:1.55}
+.more{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.acc{background:var(--card);border:1px solid var(--line);padding:24px}
+.acc .t{font-size:12.5px;color:var(--gold)}
+.acc h3{margin:4px 0 8px}
+.acc p{margin:0;font-size:14px;color:var(--soft)}
+.acc .tog{margin-top:14px;font:500 13px var(--sans);letter-spacing:.06em;color:var(--gold);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer}
+.acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.acc.open .body{grid-template-rows:1fr}
+.acc .body>div{overflow:hidden}
+.acc .body ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+
+/* PRICES */
+.menu{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);padding:clamp(22px,3.5vw,36px)}
+.menu .tabs{margin-bottom:16px}
+.plist{min-height:0}
+.ph{font:italic 500 21px var(--serif);color:var(--gold);margin:18px 0 6px}
+.ph:first-child{margin-top:0}
+.pr-row{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;padding:7px 0;border-bottom:1px dotted var(--line);animation:fadeup .45s both;animation-delay:calc(var(--i)*35ms)}
+.pr-row b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.save{margin-top:26px;background:var(--bg-deep);padding:20px 22px}
+.save .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.save s{color:var(--soft);font-size:18px}
+.save b{font:500 44px/1 var(--serif);color:var(--gold)}
+.save .zones{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.save .zones span{font-size:12.5px;border:1px solid var(--line);padding:3px 10px}
+
+/* BOOKING */
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch}
+.step{background:var(--card);border:1px solid var(--line);padding:22px 20px 24px;opacity:.4;transform:scale(.97);transition:opacity .6s,transform .6s;display:flex;flex-direction:column}
+.step.on{opacity:1;transform:none}
+.step .no{font:italic 500 32px/1 var(--serif);color:var(--gold)}
+.step h3{font-size:22px;margin:6px 0 8px}
+.step p{font-size:14px;line-height:1.55;color:var(--soft);margin:0}
+.step .mini{margin-top:auto;padding-top:16px}
+.wire{position:relative;align-self:center;height:1px;background:var(--line);margin-inline:4px}
+.wire i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s}
+.wire.on i{transform:scaleX(1)}
+.wire b{position:absolute;top:50%;left:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--gold);opacity:0;box-shadow:0 0 12px var(--gold)}
+.wire.go b{animation:travel .7s ease forwards}
+@keyframes travel{0%{left:0;opacity:1}100%{left:calc(100% - 9px);opacity:0}}
+.m-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-deep);padding:10px 12px;font-size:12px}
+.m-nav i{font-style:normal;background:var(--gold-l);color:#0B0A08;padding:5px 10px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+.m-tw{background:#fff;color:#222;padding:10px 12px;font-size:12px;line-height:1.4}
+.m-tw b{display:block;font-weight:500}
+.m-slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.m-slots span{border:1px solid #ccc;padding:3px 8px;font-size:11px;color:#333}
+.m-slots span.on{background:#222;color:#fff;border-color:#222}
+.contact{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,60px);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cc{border:1px solid var(--line);padding:16px 18px}
+.cc small{display:block;font-size:12.5px;color:var(--gold);margin-bottom:4px}
+.cc span{font-size:15px}
+.wa{background:var(--card);border:1px solid var(--line);padding:18px;max-width:380px;margin-left:auto}
+.wa .top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.wa .av{width:42px;height:42px;border-radius:50%;background:#080808;display:grid;place-items:center;border:1px solid var(--line)}
+.wa .av img{width:30px}
+.wa .top b{display:block;font-weight:500;font-size:15px}
+.wa .top span{font-size:12.5px;color:var(--wa)}
+.bub{margin-top:14px;max-width:85%;padding:10px 14px;font-size:14px;line-height:1.5;border-radius:12px 12px 12px 3px;background:var(--bg-deep)}
+.bub.me{margin-left:auto;border-radius:12px 12px 3px 12px;background:color-mix(in srgb,var(--wa) 22%,var(--card))}
+.bub.typing{display:flex;gap:4px;width:max-content}
+.bub.typing i{width:6px;height:6px;border-radius:50%;background:var(--soft);animation:dot 1.2s infinite}
+.bub.typing i:nth-child(2){animation-delay:.2s}.bub.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+
+/* NAILS + VIDEO */
+.nails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.nails div{background:var(--card);padding:14px 16px;display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.nails b{font-weight:500;color:var(--gold);white-space:nowrap}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vid{position:relative;aspect-ratio:9/12;background:#0B0A08;overflow:hidden;color:#F4F0EA;display:flex;align-items:flex-end;padding:18px}
+.vid::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at var(--x,40%) var(--y,40%),rgba(212,184,138,.35),transparent 45%);animation:drift 9s ease-in-out infinite alternate}
+.vid:nth-child(2)::before{animation-delay:-3s;--x:70%}.vid:nth-child(3)::before{animation-delay:-6s;--y:65%}
+@keyframes drift{to{transform:translate(12%,10%) scale(1.15)}}
+.vid .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1px solid rgba(212,184,138,.7);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:14px solid #D4B88A;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vid .play::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #D4B88A;animation:pulse 2.4s infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.vid h3{position:relative;font-size:24px}
+.vid small{position:absolute;top:16px;left:18px;font-size:12px;letter-spacing:.06em;color:#D4B88A}
+
+/* LEGAL */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc{background:var(--card);border:1px solid var(--line);padding:22px;position:relative}
+.doc small{font-size:12.5px;color:var(--gold)}
+.doc h3{font-size:24px;margin:4px 0 8px}
+.doc p{margin:0;font-size:14px;color:var(--soft)}
+.doc .lang{position:absolute;top:18px;right:18px;font-size:12px;color:var(--soft)}
+.cookie{margin:28px auto 0;max-width:620px;background:#141210;color:#F4F0EA;border:1px solid rgba(212,184,138,.25);padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;box-shadow:var(--shadow)}
+.cookie p{margin:0;flex:1;min-width:200px;color:rgba(244,240,234,.75)}
+.cookie p u{color:#D4B88A;text-decoration:none}
+.cookie span{border:1px solid rgba(212,184,138,.5);padding:6px 12px;font-size:12px;white-space:nowrap}
+.cookie span.ok{background:#B89A6A;color:#0B0A08;border-color:transparent}
+
+/* SEARCH */
+.serp{background:#fff;color:#202124;padding:clamp(18px,3vw,26px);box-shadow:var(--shadow);border-radius:4px}
+.q{display:flex;align-items:center;gap:12px;border:1px solid #dfe1e5;border-radius:24px;padding:11px 18px;font-size:15px;min-height:48px}
+.caret{display:inline-block;width:1px;height:1.1em;background:#202124;animation:blink 1s steps(1) infinite;vertical-align:-3px}
+@keyframes blink{50%{opacity:0}}
+.res{margin-top:22px;transition:opacity .7s,transform .7s}
+.serp:not(.shown) .res{opacity:0;transform:translateY(10px)}
+.site{display:flex;gap:10px;align-items:center;font-size:12px;color:#4d5156}
+.site .fav{width:28px;height:28px;border-radius:50%;background:#080808;display:grid;place-items:center}
+.site .fav img{width:20px}
+.site b{display:block;font-weight:400;color:#202124;font-size:14px}
+.res h3{font:400 19px/1.3 Arial,sans-serif;color:#1a0dab;margin:8px 0 4px}
+.res p{font-size:13.5px;color:#4d5156;margin:0;line-height:1.55}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts span{font-size:12px;border:1px solid #dadce0;border-radius:16px;padding:3px 11px;color:#3c4043}
+.share{margin-top:18px;max-width:360px;margin-left:auto;background:color-mix(in srgb,var(--wa) 16%,var(--card));padding:8px;border-radius:12px 12px 3px 12px}
+.og{background:#080808;color:#F4F0EA;border-radius:8px;overflow:hidden}
+.og .im{aspect-ratio:1200/630;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,#2A2216,#080808 70%);position:relative}
+.og .im img{width:34%}
+.og .im em{position:absolute;bottom:12%;font:italic 400 20px var(--serif);color:#D4B88A}
+.og .tx{padding:10px 12px;font-size:12.5px;line-height:1.4}
+.og .tx b{display:block;font-weight:500;font-size:13.5px}
+.og .tx span{color:rgba(244,240,234,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{font-size:13.5px;border:1px solid var(--line);padding:7px 14px}
+
+/* MAKER RAIL: студия, которая сделала сайт; справа по центру, на телефоне внизу справа */
+.maker{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:50%;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;background:rgba(14,13,11,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(212,184,138,.28);border-radius:30px;transform:translate(calc(100% + 24px),-50%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.maker.on{transform:translate(0,-50%)}
+.maker .by{writing-mode:vertical-rl;transform:rotate(180deg);font:500 11px var(--sans);letter-spacing:.14em;color:#D4B88A;padding:4px 0 8px;white-space:nowrap}
+.maker a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#F4F0EA;text-decoration:none;position:relative;transition:background .25s,color .25s}
+.maker a:hover,.maker a:focus-visible{background:#B89A6A;color:#0B0A08}
+.maker svg{width:20px;height:20px}
+.maker a span{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);opacity:0;pointer-events:none;white-space:nowrap;font:400 13px var(--sans);background:#0E0D0B;color:#F4F0EA;border:1px solid rgba(212,184,138,.3);padding:6px 12px;transition:opacity .25s,transform .25s}
+.maker a:hover span,.maker a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media (max-width:860px){
+  .maker{top:auto;bottom:max(16px,env(safe-area-inset-bottom,0px));flex-direction:row;padding:6px 6px 6px 14px;transform:translateY(calc(100% + 30px))}
+  .maker.on{transform:none}
+  .maker .by{writing-mode:horizontal-tb;transform:none;padding:0 6px 0 0}
+  .maker a span{display:none}
+}
+
+/* FINALE */
+.finale{text-align:center;padding-block:clamp(96px,13vw,160px);background:radial-gradient(ellipse at 50% 100%,#1D1810 0%,#080808 70%)}
+.finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.finale h2{font-size:clamp(46px,7vw,86px);font-weight:400}
+.finale .lead{margin:0 auto}
+.finale .cta{justify-content:center;position:relative}
+.finale .fm img{width:100%;height:auto}
+.finale .fm{width:150px;margin:0 auto 30px;aspect-ratio:1421/892;position:relative}
+.sign{margin-top:58px;font:italic 400 23px var(--serif);color:var(--soft);position:relative}
+.sign small{display:block;font:500 13px var(--sans);letter-spacing:.1em;color:var(--gold);margin-top:6px;font-style:normal}
+
+@media (max-width:960px){
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:1fr}
+  .wire{width:1px;height:30px;margin:4px auto}
+  .wire i{transform:scaleY(0);transform-origin:top}.wire.on i{transform:scaleY(1)}
+  .wire.go b{animation:travelv .7s ease forwards;left:-4px;margin-top:0}
+  @keyframes travelv{0%{top:0;opacity:1}100%{top:calc(100% - 9px);opacity:0}}
+  .docs{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .split,.hero-grid,.more,.contact{grid-template-columns:1fr}
+  .hero-grid .lotus{order:-1;max-width:320px}
+  .split.flip>:first-child{order:2}
+  .wa{margin:0}
+}
+@media (max-width:600px){
+  .cats{grid-template-columns:1fr}
+  .vids{grid-template-columns:1fr 1fr}.vids .vid:last-child{grid-column:1/-1;aspect-ratio:16/9}
+  .docs,.nails,.cards{grid-template-columns:1fr}
+  .plist{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv.wait{opacity:1;transform:none}
+  .js .lotus .ring circle{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<nav class="maker" id="maker" aria-label="Erewhile Digital">
+  <span class="by">Erewhile Digital</span>
+  <a data-k="site" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>Сайт Erewhile Digital</span></a>
+  <a data-k="ig" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+  <a data-k="li" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.2a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.5h.04c.4-.76 1.4-1.6 2.9-1.6 3.1 0 3.66 2 3.66 4.7v5.9h-3v-5.2c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76v5.3H10z"/></svg><span>LinkedIn</span></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero dark" id="top">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="chip">Запуск сайта Solvata Beauty Club</div>
+        <h1>
+          <span class="ln"><span style="--d:.15s">Диана и Наталия,</span></span>
+          <span class="ln"><span style="--d:.4s">ваш сайт <em>готов</em></span></span>
+        </h1>
+        <p class="lead rv">Поздравляем с запуском! На этой странице коротко и наглядно показано, что есть на новом сайте Solvata Beauty Club и как он помогает гостьям в Берлине найти салон, выбрать процедуру и записаться.</p>
+        <div class="cta rv" style="--d:.1s">
+          <a class="btn" href="#" data-site="de">Открыть сайт</a>
+          <a class="btn ghost" href="#numbers">Что внутри</a>
+        </div>
+        <div class="cue" aria-hidden="true"><span></span>Листайте вниз</div>
+      </div>
+      <div class="lotus" aria-label="Логотип Solvata, золотой лотос">
+        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="188" style="--d:.1s"></circle>
+          <circle cx="200" cy="200" r="174" style="--d:.4s"></circle>
+          <circle cx="200" cy="200" r="120" style="--d:.7s;opacity:.25"></circle>
+        </svg>
+        <div class="glow"></div>
+        <div class="reflect"></div>
+        <div class="mark">
+          <img src="img/lotus.png" alt="" width="1421" height="892">
+          <div class="shine" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="nums-sec" id="numbers" aria-label="Сайт в цифрах">
+  <div class="nums">
+    <div class="num rv"><b data-count="2">2</b><span>языка: немецкий и английский</span></div>
+    <div class="num rv" style="--d:.08s"><b data-count="47">47</b><span>цен прямо на сайте</span></div>
+    <div class="num rv" style="--d:.16s"><b data-count="24" data-suffix="/7">24/7</b><span>онлайн-запись через Treatwell</span></div>
+    <div class="num rv" style="--d:.24s"><b data-count="3">3</b><span>видео процедур из салона</span></div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="langs">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="kicker">Два языка</p>
+      <h2>Herzlich willkommen и <em>welcome</em></h2>
+      <p class="lead">Сайт целиком на немецком и английском. Язык переключается кнопкой DE / EN, и гостья остаётся на той же странице.</p>
+      <ul class="points">
+        <li><span><b>Google показывает нужную версию</b> каждой гостье, в зависимости от её языка.</span></li>
+      </ul>
+    </div>
+    <div class="stage rv" style="--d:.15s">
+      <div class="lsw" role="group" aria-label="Язык примера">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="lw" id="lw" aria-live="polite">
+        <p data-l="de">Schönheit <em>neu definiert.</em></p>
+        <p data-l="en" aria-hidden="true">Beauty <em>redefined.</em></p>
+      </div>
+      <p class="lsub" id="lsub"></p>
+      <div class="pairs" aria-label="Пары страниц">
+        <span>Startseite</span><span>↔</span><span>Home</span>
+        <span>Leistungen</span><span>↔</span><span>Treatments</span>
+        <span>AGB</span><span>↔</span><span>Terms</span>
+        <span>Impressum</span><span>↔</span><span>Imprint</span>
+        <span>Datenschutz</span><span>↔</span><span>Privacy Policy</span>
+      </div>
+      <div class="lurl" id="lurl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TREATMENTS -->
+<section class="dark" id="treatments">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kicker">Процедуры</p>
+      <h2>Каждая процедура <em>объяснена до конца</em></h2>
+      <p class="lead">Что делает, кому подходит, сколько сеансов и сколько стоит: всё на отдельной странице «Alle Behandlungen».</p>
+    </div>
+    <div class="cats">
+      <div class="cat rv"><small>Лицо</small><h3>BABOR</h3><p>HSR Lifting, Skinovage, Doctor Babor, AHA, Cleanformance</p></div>
+      <div class="cat rv" style="--d:.06s"><small>Лицо</small><h3>Аппараты</h3><p>Dermapen, V-Tech, Skinfusor, Endosphères, RF Lifting, Hautanalyse</p></div>
+      <div class="cat rv" style="--d:.12s"><small>Тело</small><h3>Силуэт</h3><p>Endosphères и обёртывания AROSHA</p></div>
+      <div class="cat rv" style="--d:.18s"><small>Лазер</small><h3>Эпиляция</h3><p>Диодный лазер, 16 зон и пакеты</p></div>
+      <div class="cat rv" style="--d:.24s"><small>Ногти</small><h3>Маникюр</h3><p>Маникюр от 25 €, педикюр от 35 €, галерея работ</p></div>
+    </div>
+    <div class="more">
+      <div class="rv">
+        <h3 style="font-size:30px;margin-bottom:12px">Подробности открываются <em style="color:var(--gold)">по кнопке</em></h3>
+        <p class="lead">Карточка сначала короткая, а за кнопкой «Mehr erfahren» прячутся состав, механизм и курс.</p>
+      </div>
+      <div class="acc rv" id="acc" style="--d:.12s">
+        <span class="t">Hydrafacial Babor · Sauerstoff</span>
+        <h3>BABOR Skinfusor</h3>
+        <p>Глубокое очищение и насыщение кожи сыворотками за одну процедуру.</p>
+        <div class="body"><div>
+          <ul>
+            <li>CleanFusion: вакуумное очищение пор</li>
+            <li>PolishFusion: мягкая эксфолиация</li>
+            <li>HydroFusion: введение активных веществ</li>
+            <li>ImpulsFusion: импульсный вакуум-массаж</li>
+          </ul>
+        </div></div>
+        <button class="tog" type="button" aria-expanded="false" id="accBtn">Mehr erfahren +</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="kicker">Прайс-лист</p>
+      <h2>Гостья сразу видит, <em>сколько это стоит</em></h2>
+      <p class="lead">Прайс по вкладкам «Лицо», «Тело» и «Лазер», пакеты видны рядом с разовыми сеансами.</p>
+      <div class="save rv" style="--d:.1s">
+        <div class="note">Пример с сайта: базовый пакет лазерной эпиляции</div>
+        <div class="zones"><span>Achseln 60 €</span><span>Bikini + Intim 110 €</span><span>Unterschenkel 160 €</span></div>
+        <div class="row"><span class="note">по отдельности <s>330 €</s></span><b>190 €</b></div>
+      </div>
+    </div>
+    <div class="menu rv" style="--d:.15s">
+      <div class="tabs" id="ptabs" role="group" aria-label="Раздел прайса"></div>
+      <div class="plist" id="plist" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="dark" id="booking">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kicker">Запись</p>
+      <h2>От «хочу» до записи <em>в три касания</em></h2>
+      <p class="lead">Кнопка «Termin buchen» есть в шапке, у процедур, под прайсом и внизу страницы.</p>
+    </div>
+    <div class="flow" id="flow">
+      <div class="step on">
+        <span class="no">1</span>
+        <h3>Гостья на сайте</h3>
+        <p>Нажимает золотую кнопку записи.</p>
+        <div class="mini"><div class="m-nav"><span>Solvata Beauty Club</span><i>TERMIN BUCHEN</i></div></div>
+      </div>
+      <div class="wire"><i></i><b></b></div>
+      <div class="step">
+        <span class="no">2</span>
+        <h3>Открывается Treatwell</h3>
+        <p>Страница Solvata в сервисе онлайн-записи.</p>
+        <div class="mini"><div class="m-tw"><b>Solvata Beauty</b>Berliner Straße 54, Berlin</div></div>
+      </div>
+      <div class="wire"><i></i><b></b></div>
+      <div class="step">
+        <span class="no">3</span>
+        <h3>Выбирает время</h3>
+        <p>Процедуру и свободное окно, даже ночью.</p>
+        <div class="mini"><div class="m-tw">Sa, 12. Dez<div class="m-slots"><span>10:00</span><span class="on">11:30</span><span>14:00</span><span>16:30</span></div></div></div>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="rv">
+        <h3 style="font-size:32px;margin-bottom:12px">Хочется сначала <em style="color:var(--gold)">спросить?</em></h3>
+        <p class="lead">Кнопка WhatsApp открывает чат с салоном прямо в телефоне.</p>
+        <div class="cards" style="margin-top:24px">
+          <div class="cc"><small>Адрес</small><span>Berliner Straße 54, 10713 Berlin</span></div>
+          <div class="cc"><small>Телефон и WhatsApp</small><span>+49 179 7048337</span></div>
+          <div class="cc"><small>Часы работы</small><span>Пн–Сб, 10:00–20:00</span></div>
+          <div class="cc"><small>Instagram</small><span>@solvatabeautyclub</span></div>
+        </div>
+      </div>
+      <div class="wa rv" id="wa" style="--d:.12s" aria-label="Пример переписки в WhatsApp">
+        <div class="top"><div class="av"><img src="img/lotus.png" alt=""></div><div><b>Solvata Beauty Club</b><span>WhatsApp</span></div></div>
+        <div id="chat"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAILS + VIDEO -->
+<section id="video">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kicker">Behandlungen live</p>
+      <h2>Процедуры <em>в движении</em></h2>
+      <p class="lead">Видео из салона играют прямо в карточках: гостья видит процедуру до того, как придёт.</p>
+    </div>
+    <div class="vids">
+      <div class="vid rv"><small>Körper</small><span class="play" aria-hidden="true"></span><h3>Endosphères</h3></div>
+      <div class="vid rv" style="--d:.08s"><small>Laser</small><span class="play" aria-hidden="true"></span><h3>Diodenlaser</h3></div>
+      <div class="vid rv" style="--d:.16s"><small>Gesicht</small><span class="play" aria-hidden="true"></span><h3>BABOR Gesichtsbehandlung</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="deep" id="legal">
+  <div class="wrap" style="text-align:center">
+    <div class="rv">
+      <p class="kicker">Документы</p>
+      <h2>Всё, что в Германии <em>должно быть на сайте</em></h2>
+      <p class="lead" style="margin:0 auto">Impressum, AGB и Datenschutz на двух языках, ссылки в подвале каждой страницы.</p>
+    </div>
+    <div class="cookie rv" aria-label="Пример уведомления о cookies" style="text-align:left">
+      <p>Diese Website verwendet funktionale Cookies. Weitere Informationen in unserer <u>Datenschutzerklärung</u>.</p>
+      <span>Schließen</span><span class="ok">Verstanden</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="dark" id="search">
+  <div class="wrap split flip">
+    <div class="rv">
+      <div class="serp" id="serp">
+        <div class="q"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#5f6368" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="#5f6368" stroke-width="2" stroke-linecap="round"/></svg><span id="qt"></span><span class="caret"></span></div>
+        <div class="res">
+          <div class="site"><span class="fav"><img src="img/lotus.png" alt=""></span><div><b>Solvata Beauty Club</b><span id="host"></span></div></div>
+          <h3>Solvata Beauty Club Berlin — Premium Kosmetik &amp; Nägel</h3>
+          <p>Solvata Beauty Club Berlin. Apparative Kosmetik, Gesichtspflege, Körperformung &amp; Nageldesign. Berliner Straße 54, 10713 Berlin.</p>
+          <div class="facts"><span>Berliner Straße 54</span><span>Mo–Sa 10–20</span><span>+49 179 7048337</span><span>Deutsch · English</span></div>
+        </div>
+      </div>
+      <div class="share" aria-label="Превью ссылки в мессенджере">
+        <div class="og"><div class="im"><img src="img/lotus.png" alt=""><em>Solvata Beauty Club</em></div>
+        <div class="tx"><b>Solvata Beauty Club Berlin — Premium Kosmetik &amp; Nägel</b><span id="host2"></span></div></div>
+      </div>
+    </div>
+    <div class="rv" style="--d:.1s">
+      <p class="kicker">Поиск и ссылки</p>
+      <h2>Google сразу понимает, <em>где вас искать</em></h2>
+      <p class="lead">Адрес, телефон и часы работы уже лежат в карточке для поисковиков, а ссылка в мессенджере выглядит красиво.</p>
+      <div class="chips"><span>Свой адрес solvatabeautyclub.de</span><span>Карточка салона для Google</span><span>Превью для каждой страницы</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale dark" id="finale">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
+    <div class="rv" id="fin">
+      <div class="fm"><img src="img/lotus.png" alt="" width="1421" height="892"><div class="shine" aria-hidden="true"><i></i></div></div>
+      <h2>С запуском, <em>Solvata!</em></h2>
+      <p class="lead">Пусть в салоне будет много благодарных гостий, а запись заполняется сама. Если что-то захочется поменять или добавить, просто напишите.</p>
+      <div class="cta">
+        <a class="btn" href="#" data-site="de">Deutsch</a>
+        <a class="btn ghost" href="#" data-site="en">English</a>
+        <button class="btn ghost" type="button" id="again">Ещё лепестки</button>
+      </div>
+      <p class="sign">С любовью к вашему делу<small>Erewhile Digital</small></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  // Адрес сайта.
+  const SITE = "https://solvatabeautyclub.de/";
+  const HOST = "solvatabeautyclub.de";
+  const doc = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  doc.classList.add("js");
+
+  document.querySelectorAll("[data-site]").forEach(a => {
+    a.href = SITE + (a.dataset.site === "en" ? "en/" : "");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  document.getElementById("host").textContent = "https://" + HOST;
+  document.getElementById("host2").textContent = HOST;
+
+  /* maker rail: ссылки студии */
+  {
+    const LINKS = { site: "https://erewhile.digital/", ig: "https://instagram.com/erewhile.digital", li: "https://www.linkedin.com/company/erewhile-digital/" };
+    const m = document.getElementById("maker");
+    m.querySelectorAll("a").forEach(a => {
+      const u = LINKS[a.dataset.k];
+      if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; }
+      else a.addEventListener("click", e => e.preventDefault());
+      a.setAttribute("aria-label", a.querySelector("span").textContent);
+    });
+    const hero = document.getElementById("top");
+    const upd = () => m.classList.toggle("on", hero.getBoundingClientRect().bottom < innerHeight * .5);
+    addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
+  /* progress */
+  const prog = document.getElementById("prog");
+  const onScroll = () => { const h = doc.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")"; };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* reveal + one-shot triggers */
+  const hasIO = "IntersectionObserver" in window && !reduce;
+  const trig = new Map();
+  const io2 = hasIO ? new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io2.unobserve(e.target);
+    const f = trig.get(e.target); if (f) { trig.delete(e.target); f(); }
+  }), { threshold: .35 }) : null;
+  const onEnter = (el, fn) => { if (io2) { trig.set(el, fn); io2.observe(el); } else fn(); };
+  if (hasIO) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    document.querySelectorAll(".rv").forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .92) { el.classList.add("wait"); io.observe(el); } });
+  }
+
+  /* gold dust */
+  const dust = (cv, n) => {
+    if (reduce || !cv.getContext) return;
+    const ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let W, H; const ps = [];
+    const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+    for (let i = 0; i < n; i++) ps.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.7 + .4, v: Math.random() * .25 + .05, p: Math.random() * 6.28 });
+    const tick = t => {
+      ctx.clearRect(0, 0, W, H);
+      ps.forEach(q => {
+        q.y -= q.v; q.x += Math.sin(t / 2400 + q.p) * .15;
+        if (q.y < -4) { q.y = H + 4; q.x = Math.random() * W; }
+        ctx.globalAlpha = .3 + .45 * Math.abs(Math.sin(t / 1200 + q.p));
+        ctx.fillStyle = "#D4B88A"; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 6.283); ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  dust(document.getElementById("dust"), 50);
+
+  /* counters */
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const to = +el.dataset.count, suf = el.dataset.suffix || "";
+    if (reduce) return;
+    onEnter(el, () => {
+      const t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  });
+
+  /* languages */
+  {
+    const box = document.getElementById("lw"), sub = document.getElementById("lsub"), url = document.getElementById("lurl");
+    const subs = {
+      de: "Apparative Kosmetik, Gesichtspflege, Körperformung und Nageldesign auf höchstem Niveau. Ihre Verwandlung beginnt hier.",
+      en: "Advanced aesthetic treatments, facial care, body contouring and nail design at the highest level. Your transformation starts here."
+    };
+    box.querySelectorAll("p").forEach(p => {
+      let i = 0;
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            const word = document.createElement("span"); word.style.whiteSpace = "nowrap";
+            [...w].forEach(ch => { const s = document.createElement("span"); s.className = "ch"; s.style.setProperty("--i", i++); s.textContent = ch; word.appendChild(s); });
+            frag.appendChild(word);
+          });
+          node.replaceChild(frag, n);
+        } else walk(n);
+      });
+      walk(p);
+    });
+    const btns = document.querySelectorAll(".lsw button"); let cur = "de", auto = null;
+    const show = l => {
+      cur = l;
+      box.querySelectorAll("p").forEach(p => p.setAttribute("aria-hidden", p.dataset.l === l ? "false" : "true"));
+      btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
+      sub.textContent = subs[l];
+      url.innerHTML = "Адрес: " + HOST + "/" + (l === "en" ? "<b>en/</b>" : "  ·  основная версия");
+    };
+    btns.forEach(b => b.addEventListener("click", () => { clearInterval(auto); show(b.dataset.lang); }));
+    show("de");
+    if (!reduce) onEnter(box, () => { auto = setInterval(() => show(cur === "de" ? "en" : "de"), 3400); });
+  }
+
+  /* tabs helper */
+  const tabs = (wrapId, names, onPick) => {
+    const w = document.getElementById(wrapId);
+    w.innerHTML = names.map((n, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i ? "false" : "true") + '">' + n + "</button>").join("");
+    const bs = [...w.querySelectorAll("button")];
+    const pick = i => { bs.forEach((b, j) => b.setAttribute("aria-pressed", i === j ? "true" : "false")); onPick(i); };
+    bs.forEach(b => b.addEventListener("click", () => pick(+b.dataset.i)));
+    w.addEventListener("keydown", e => {
+      const i = bs.indexOf(document.activeElement); if (i < 0) return;
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      const k = (i + d + bs.length) % bs.length; bs[k].focus(); pick(k);
+    });
+    pick(0);
+  };
+
+  /* treatments */
+  {
+    const acc = document.getElementById("acc"), ab = document.getElementById("accBtn");
+    const setAcc = o => { acc.classList.toggle("open", o); ab.setAttribute("aria-expanded", o ? "true" : "false"); ab.textContent = o ? "Weniger anzeigen −" : "Mehr erfahren +"; };
+    ab.addEventListener("click", () => setAcc(!acc.classList.contains("open")));
+    if (!reduce) onEnter(acc, () => setTimeout(() => setAcc(true), 700));
+  }
+
+  /* prices */
+  {
+    const P = [
+      ["Gesicht", 14, [["Willkommens-Treatment", "140 €"], ["Hydrafacial Babor, Gesicht", "129 €"], ["Mikroneedling, Gesicht", "99 €"], ["Combo: Hydrafacial Babor + Mikroneedling", "190 €"], ["Endosphères Gesicht, Abo 6 Sitzungen", "360 €"]]],
+      ["Körper", 0, [["Endosphères, 45 Minuten", "75 €"], ["Endosphères, 75 Minuten", "95 €"], ["Paket 6× 45 Minuten", "420 €"], ["Paket 6× 75 Minuten", "540 €"]]],
+      ["Laser", 11, [["Achseln", "60 €"], ["Bikini + Intim", "110 €"], ["Gesicht komplett", "110 €"], ["Beine komplett", "260 €"], ["Ganzkörper", "430 €"]]]
+    ];
+    const esc = s => s.replace(/&/g, "&amp;");
+    const pl = document.getElementById("plist");
+    tabs("ptabs", P.map(p => p[0]), i => {
+      pl.innerHTML = P[i][2].map((r, k) => '<div class="pr-row" style="--i:' + k + '"><span>' + esc(r[0]) + "</span><b>" + r[1] + "</b></div>").join("") + (P[i][1] ? '<p class="note" style="margin:14px 0 0">и ещё ' + P[i][1] + " позиций на сайте</p>" : "");
+    });
+  }
+
+  /* booking flow */
+  {
+    const steps = document.querySelectorAll("#flow .step"), wires = document.querySelectorAll("#flow .wire");
+    const all = on => { steps.forEach((s, i) => s.classList.toggle("on", on || i === 0)); wires.forEach(w => { w.classList.toggle("on", on); w.classList.remove("go"); }); };
+    all(true);
+    if (!reduce) onEnter(document.getElementById("flow"), () => {
+      all(false);
+      wires.forEach((w, i) => {
+        setTimeout(() => { void w.offsetWidth; w.classList.add("go", "on"); }, 500 + i * 1100);
+        setTimeout(() => steps[i + 1].classList.add("on"), 1100 + i * 1100);
+      });
+    });
+  }
+
+  /* whatsapp chat */
+  {
+    const chat = document.getElementById("chat");
+    const msgs = [["me", "Hallo! Ist Endosphères für die Beine auch für Anfängerinnen geeignet?"], ["them", "Hallo! Ja, sehr gerne. Wir empfehlen einen Kurs von 6–12 Sitzungen. Passt Ihnen Samstag um 11:30?"], ["me", "Perfekt, bis Samstag!"]];
+    const html = m => '<div class="bub' + (m[0] === "me" ? " me" : "") + '">' + m[1] + "</div>";
+    const full = () => { chat.innerHTML = msgs.map(html).join("") + '<p class="note" style="margin:12px 0 0">Пример переписки, для наглядности.</p>'; };
+    full();
+    if (!reduce) onEnter(document.getElementById("wa"), () => {
+      chat.innerHTML = ""; let i = 0;
+      const next = () => {
+        if (i >= msgs.length) { full(); return; }
+        const t = document.createElement("div"); t.className = "bub typing" + (msgs[i][0] === "me" ? " me" : ""); t.innerHTML = "<i></i><i></i><i></i>";
+        chat.appendChild(t);
+        setTimeout(() => { t.outerHTML = html(msgs[i]); i++; setTimeout(next, 500); }, 1100);
+      };
+      next();
+    });
+  }
+
+  /* search typing */
+  {
+    const serp = document.getElementById("serp"), q = document.getElementById("qt"), query = "kosmetikstudio charlottenburg";
+    q.textContent = query; serp.classList.add("shown");
+    if (!reduce) onEnter(serp, () => {
+      serp.classList.remove("shown"); q.textContent = ""; let i = 0;
+      const t = setInterval(() => { i++; q.textContent = query.slice(0, i); if (i >= query.length) { clearInterval(t); setTimeout(() => serp.classList.add("shown"), 350); } }, 55);
+    });
+  }
+
+  /* petals (finale) */
+  {
+    const cv = document.getElementById("confetti");
+    if (!reduce && cv.getContext) {
+      const ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1); let W, H, ps = [], raf = null;
+      const cols = ["#D4B88A", "#B89A6A", "#F4F0EA", "#8C7048"];
+      const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      size(); addEventListener("resize", size);
+      const tick = () => {
+        ctx.clearRect(0, 0, W, H);
+        ps = ps.filter(p => p.life < 280 && p.y < H + 20);
+        ps.forEach(p => {
+          p.life++; p.vy += .14; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.life / 10 + p.rot)) * .8 + .2);
+          ctx.globalAlpha = Math.max(0, 1 - p.life / 280); ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.moveTo(0, -p.r); ctx.quadraticCurveTo(p.r * .6, 0, 0, p.r); ctx.quadraticCurveTo(-p.r * .6, 0, 0, -p.r); ctx.fill();
+          ctx.restore();
+        });
+        raf = ps.length ? requestAnimationFrame(tick) : null;
+      };
+      const burst = () => {
+        for (let i = 0; i < 130; i++) {
+          const a = -Math.PI / 2 + (Math.random() - .5) * 1.9, sp = 6 + Math.random() * 9;
+          ps.push({ x: W / 2 + (Math.random() - .5) * 120, y: H * .6, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 5 + Math.random() * 7, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .25, c: cols[i % cols.length], life: 0 });
+        }
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+      onEnter(document.getElementById("fin"), () => setTimeout(burst, 300));
+      document.getElementById("again").addEventListener("click", burst);
+    } else {
+      document.getElementById("again").hidden = true;
+    }
+  }
+}
+</script>
+</body>
+</html>
